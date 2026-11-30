@@ -1,6 +1,8 @@
-#include <iostream>
+#include "controllers/GameController.h"
 
 int main() {
-    std::cout << "Hello, World!" << std::endl;
+    GameController gameController{};
+    gameController.run();
+
     return 0;
 }
