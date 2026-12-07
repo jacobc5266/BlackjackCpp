@@ -1,11 +1,16 @@
-//
-// Created by Jacob Candelaria on 10/3/26.
-//
 #pragma once
 
 #include <stdexcept>
 
-class InvalidShoeInitializationException: public std::invalid_argument {
+/**
+ * @brief Exception thrown when initializing a shoe with an invalid deck count.
+ */
+class InvalidShoeInitializationException : public std::invalid_argument {
 public :
-    explicit InvalidShoeInitializationException(const std::string& message) : std::invalid_argument(message) {}
+    /**
+     * @brief Constructs an invalid shoe initialization exception.
+     * @param message Description of the error.
+     */
+    explicit InvalidShoeInitializationException(const std::string &message) : std::invalid_argument(message) {
+    }
 };

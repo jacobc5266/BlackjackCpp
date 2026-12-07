@@ -1,7 +1,3 @@
-//
-// Created by Jacob Candelaria on 9/25/26.
-//
-
 #include "Move.h"
 
 std::string Move::getReadableMove(const EMove move) {

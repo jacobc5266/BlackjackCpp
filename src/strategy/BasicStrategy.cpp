@@ -1,7 +1,3 @@
-//
-// Created by Jacob Candelaria on 10/3/26.
-//
-
 #include "BasicStrategy.h"
 
 Move::EMove BasicStrategy::splitPairs(const Card &dealerUpCard, const Card &playerCard) const {
@@ -106,7 +102,9 @@ Move::EMove BasicStrategy::hardTotals(const Card &dealerUpCard, const Hand &play
         move = dealerUpCardValue >= 4 && dealerUpCardValue <= 6 ? Move::EMove::STAY : Move::EMove::HIT;
     }
     if (handValue == 9) {
-        move = canDouble && dealerUpCardValue >= 3 && dealerUpCardValue <= 6 ? Move::EMove::DOUBLE_DOWN : Move::EMove::HIT;
+        move = canDouble && dealerUpCardValue >= 3 && dealerUpCardValue <= 6
+                   ? Move::EMove::DOUBLE_DOWN
+                   : Move::EMove::HIT;
     }
     if (handValue <= 8) {
         move = Move::EMove::HIT;
@@ -114,7 +112,7 @@ Move::EMove BasicStrategy::hardTotals(const Card &dealerUpCard, const Hand &play
     return move;
 }
 
-Move::EMove BasicStrategy::determineMove(const Card& dealerUpCard, const Hand& playerHand, const bool canSplit) const {
+Move::EMove BasicStrategy::determineMove(const Card &dealerUpCard, const Hand &playerHand, const bool canSplit) const {
     auto cards = playerHand.getCards();
 
     // Hands can only split if there are two cards in hand & they have the same rank
@@ -132,5 +130,3 @@ Move::EMove BasicStrategy::determineMove(const Card& dealerUpCard, const Hand& p
 
     return hardTotals(dealerUpCard, playerHand);
 }
-
-

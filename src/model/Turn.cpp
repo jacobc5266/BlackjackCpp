@@ -1,7 +1,3 @@
-//
-// Created by Jacob Candelaria on 9/29/26.
-//
-
 #include "Turn.h"
 
 #include "exceptions/InvalidSplitException.h"
@@ -38,8 +34,8 @@ void Turn::dealCard() {
 }
 
 void Turn::processMovesForHand(Hand &hand, const Card &dealerUpCard, std::vector<Hand> &newHands, const Round &round) {
-    std::vector<std::string>& moves = moveMap[hand.getHandId()];
-    Move::EMove move{Move::EMove::STAY};
+    std::vector<std::string> &moves = moveMap[hand.getHandId()];
+    auto move{Move::EMove::STAY};
 
     if (hand.isBlackjack()) {
         return;
@@ -132,7 +128,7 @@ std::vector<Hand> &Turn::getHands() {
     return hands;
 }
 
-const std::map<std::string, std::vector<std::string>>& Turn::getMoveMap() const {
+const std::map<std::string, std::vector<std::string> > &Turn::getMoveMap() const {
     return moveMap;
 }
 

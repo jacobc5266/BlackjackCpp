@@ -1,7 +1,3 @@
-//
-// Created by Jacob Candelaria on 9/17/26.
-//
-
 #include "Card.h"
 
 #include <iostream>

@@ -1,7 +1,3 @@
-//
-// Created by Jacob Candelaria on 9/25/26.
-//
-
 #include "Hand.h"
 
 #include "exceptions/InvalidSplitException.h"
@@ -114,7 +110,7 @@ bool Hand::isBlackjack() const {
     }
 
     if (fromSplit) {
-        return false; // Two cards totalling 21 after a split are not considered a blackjack
+        return false; // Two cards totaling 21 after a split are not considered a blackjack
     }
 
     const Card firstCard = cards.front();
@@ -156,7 +152,7 @@ bool Hand::isBust(const int handValue) {
     return handValue > 21;
 }
 
-bool Hand::isPush(const Hand& dealerHand, const Hand& playerHand) {
+bool Hand::isPush(const Hand &dealerHand, const Hand &playerHand) {
     const int dealerValue = dealerHand.getFinalHandValue();
     const int playerValue = playerHand.getFinalHandValue();
 
@@ -187,7 +183,6 @@ bool Hand::isPlayerWin(const Hand &dealerHand, const Hand &playerHand) {
         if (playerHand.getFinalHandValue() > dealerHand.getFinalHandValue()) {
             return true;
         }
-
     }
     return false;
 }

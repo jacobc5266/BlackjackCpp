@@ -1,7 +1,3 @@
-//
-// Created by Jacob Candelaria on 11/27/26.
-//
-
 #include "LivePlayerStrategy.h"
 
 #include "utils/GameIO.h"
