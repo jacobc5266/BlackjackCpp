@@ -1,13 +1,9 @@
-//
-// Created by Jacob Candelaria on 9/17/26.
-//
-
 #include "Player.h"
 
 Player::Player(
-    const std::string& gameId,
+    const std::string &gameId,
     const int seatNumber,
-    const Strategy& strategy,
+    const Strategy &strategy,
     const bool lastSeat,
     const bool dealer
 ) : playerId(generateNextId()),
@@ -23,7 +19,7 @@ void Player::createNewTurn(const std::string &roundId, Shoe &shoe) {
     turns.push_back(turn);
 }
 
-Turn& Player::getLastTurn() {
+Turn &Player::getLastTurn() {
     return turns.back();
 }
 
@@ -51,7 +47,7 @@ bool Player::isDealer() const {
     return dealer;
 }
 
-const Strategy& Player::getStrategy() const {
+const Strategy &Player::getStrategy() const {
     return strategy;
 }
 

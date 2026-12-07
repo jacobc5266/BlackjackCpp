@@ -1,7 +1,3 @@
-//
-// Created by Jacob Candelaria on 9/17/26.
-//
-
 #include "Shoe.h"
 #include <cmath>
 #include <algorithm>
@@ -73,7 +69,7 @@ int Shoe::getShoePenetrationValue() const {
     return shoePenetrationValue;
 }
 
-std::vector<Card>& Shoe::getShoe() {
+std::vector<Card> &Shoe::getShoe() {
     return shoe;
 }
 
@@ -85,7 +81,6 @@ int Shoe::validateNumDecks(const int numDecks) {
     return numDecks;
 }
 
-// Test seam. Don't use outside of testing
 Shoe::Shoe(std::vector<Card> cards) :
 shoe(std::move(cards)),
 gen(std::random_device{}()) {

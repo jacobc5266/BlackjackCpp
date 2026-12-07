@@ -1,13 +1,9 @@
-//
-// Created by Jacob Candelaria on 11/27/26.
-//
-
 #include "GameIO.h"
 #include <sstream>
 #include <thread>
 #include <chrono>
+#include <iostream>
 
-// Game Config Options
 void GameIO::displayGamePlayModes() {
     std::cout
             << "Select a gameplay mode:\n"
@@ -100,7 +96,6 @@ int GameIO::promptLivePlayerSeat(const int numPlayers) {
     throw std::runtime_error("Input stream closed");
 }
 
-// Round Options
 void GameIO::displayRoundResults(const Round &round) {
     displayRoundState(round, true, "", "", true);
 }
@@ -203,16 +198,16 @@ bool GameIO::promptContinueToNextRound() {
     throw std::runtime_error("Input stream closed");
 }
 
-// Live Player IO
 void GameIO::displayMoveOptions(const bool canDouble, const bool canSplit) {
-    std::cout << "\n[H] Hit    [S] Stay";
+    constexpr std::string COLUMN_SPACE = "    ";
+    std::cout << "\n[H] Hit" << COLUMN_SPACE << "[S] Stay";
 
     if (canDouble) {
-        std::cout << "    [D] Double Down";
+        std::cout << COLUMN_SPACE << "[D] Double Down";
     }
 
     if (canSplit) {
-        std::cout << "    [P] Split";
+        std::cout << COLUMN_SPACE << "[P] Split";
     }
 
     std::cout << "\n\nSelect your move: ";

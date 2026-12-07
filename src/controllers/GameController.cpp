@@ -1,8 +1,6 @@
-//
-// Created by Jacob Candelaria on 11/29/26.
-//
-
 #include "GameController.h"
+
+#include <iostream>
 
 #include "exceptions/CutCardReachedException.h"
 #include "exceptions/EmptyShoeException.h"
@@ -34,11 +32,11 @@ void GameController::playGame(Game &game) {
         do {
             game.playNextRound();
         } while (GameIO::promptContinueToNextRound());
-    } catch (CutCardReachedException& e) {
+    } catch (CutCardReachedException &e) {
         std::cerr << e.what() << '\n';
-    } catch (EmptyShoeException& e) {
+    } catch (EmptyShoeException &e) {
         std::cerr << e.what() << " Game over." << '\n';
-    } catch (std::exception& e) {
+    } catch (std::exception &e) {
         std::cerr << "An unexpected error occurred: " << e.what() << '\n';
     }
 }

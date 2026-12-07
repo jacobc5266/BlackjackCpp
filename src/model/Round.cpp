@@ -1,36 +1,32 @@
-//
-// Created by Jacob Candelaria on 10/11/26.
-//
-
 #include "Round.h"
 #include "exceptions/CutCardReachedException.h"
 #include "utils/GameIO.h"
 
 
 Round::Round(
-    const std::string& gameId,
+    const std::string &gameId,
     const int roundNumber,
-    Shoe& shoe,
-    std::vector<Player> &players) :
-gameId(gameId),
-roundId(generateNextId()),
-roundNumber(roundNumber),
-shoe(shoe),
-players(players) {
-    initializeRound();
+    Shoe &shoe,
+    std::vector<Player> &players
+    ) : roundId(generateNextId()),
+        gameId(gameId),
+        roundNumber(roundNumber),
+        shoe(shoe),
+        players(players) {
+        initializeRound();
 }
 
 void Round::dealCards() const {
-    for (auto &player : players) {
+    for (auto &player: players) {
         player.getLastTurn().dealCard();
     }
-    for (auto &player : players) {
+    for (auto &player: players) {
         player.getLastTurn().dealCard();
     }
 }
 
 void Round::initializeTurns() const {
-    for (auto& player : players) {
+    for (auto &player: players) {
         player.createNewTurn(roundId, shoe);
     }
 }
@@ -53,7 +49,7 @@ void Round::processTurns() {
         return;
     }
 
-    for (auto& player : players) {
+    for (auto &player: players) {
         player.getLastTurn().processMovesForTurn(dealerUpCard.value(), *this);
     }
 
@@ -62,12 +58,12 @@ void Round::processTurns() {
 }
 
 bool Round::isDealerBlackjack() const {
-    Turn& dealerTurn = players.back().getLastTurn();
+    Turn &dealerTurn = players.back().getLastTurn();
     return dealerTurn.getHands().front().isBlackjack();
 }
 
 bool Round::isDealerBust() const {
-    Turn& dealerTurn = players.back().getLastTurn();
+    Turn &dealerTurn = players.back().getLastTurn();
     const Hand dealerHand = dealerTurn.getHands().front();
     return Hand::isBust(dealerHand.getFinalHandValue());
 }
@@ -88,15 +84,15 @@ int Round::getRoundNumber() const {
     return roundNumber;
 }
 
-Shoe& Round::getShoe() {
+Shoe &Round::getShoe() {
     return shoe;
 }
 
-std::vector<Player>& Round::getPlayers() const {
+std::vector<Player> &Round::getPlayers() const {
     return players;
 }
 
-const Card& Round::getDealerUpCard() const {
+const Card &Round::getDealerUpCard() const {
     return dealerUpCard.value();
 }
 

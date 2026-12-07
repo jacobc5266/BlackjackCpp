@@ -1,8 +1,7 @@
 #include "controllers/GameController.h"
 
 int main() {
-    GameController gameController{};
-    gameController.run();
+    GameController::run();
 
     return 0;
 }

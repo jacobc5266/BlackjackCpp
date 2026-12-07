@@ -1,11 +1,7 @@
-//
-// Created by Jacob Candelaria on 9/26/26.
-//
-
 #include "DealerStrategy.h"
 
 Move::EMove DealerStrategy::determineMove(const Card &dealerUpCard, const Hand &playerHand, const bool canSplit) const {
-    auto move {Move::EMove::STAY};
+    auto move{Move::EMove::STAY};
     const int dealerHandValue = playerHand.getFinalHandValue();
 
     // Dealer must hit on soft 17
